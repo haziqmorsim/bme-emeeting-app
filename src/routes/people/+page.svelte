@@ -39,7 +39,7 @@
 				<label for="pn">Full name</label><input id="pn" bind:value={name} required />
 				<label for="pi">Initial</label><input id="pi" bind:value={initial} />
 				<label for="pe">Email</label><input id="pe" type="email" bind:value={email} required />
-				<p><button>Add person</button></p>
+				<p class="p-add"><button>Add person</button></p>
 			</form>
 		</details>
 	</div>

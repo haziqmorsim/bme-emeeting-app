@@ -80,3 +80,9 @@
 		</div>
 	{/each}
 {/if}
+
+<style>
+	label {
+		margin: 0;
+	}
+</style>

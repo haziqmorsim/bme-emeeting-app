@@ -166,6 +166,10 @@ td button { padding: 6px 8px; font-size: 12px; }
 .editor { border: 1px solid #cfd9e8; border-radius: 8px; min-height: 220px; padding: var(--space-4); line-height: 1.5; outline: none; background: #fff; }
 .editor:focus { border-color: #245bd6; }
 
+.download {
+	margin-top: 15px;
+}
+
 /* ---------- Banners & notes ---------- */
 .pc-banner {
 	display: flex; align-items: center; gap: 10px; border: 1px solid #e3e8f2; border-left: 6px solid var(--fn);
@@ -234,6 +238,10 @@ select[data-tone='gray'], .tone-gray { background: #eef1f4 !important; color: #5
 /* thin blue boxes around details / updates / tools */
 .bx { border: 1px solid #6f9be0; border-radius: 8px; padding: 8px 9px; background: #fbfcff; }
 .bx + .bx { margin-top: 8px; }
+
+.p-add, .a-add {
+	margin-top: 15px;
+}
 
 /* PIC updates & delegation */
 .upd { background: #fff; border: 1px solid #e1e7f0; border-left: 3px solid #6f93c9; border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; font-size: 12px; line-height: 1.45; }
@@ -405,7 +413,7 @@ dialog.move-dialog { width: min(92vw, 520px); border: 1px solid #cfd9e8; border-
 	/* Forms, toolbars and section headers */
 	.row > * { flex: 1 1 100%; }
 	.row button { flex: 1 1 100%; }
-	.toolbar > button, .toolbar > .btn { flex: 1 1 calc(50% - 6px); }
+	.toolbar > button, .toolbar > .btn { width: 100%; }
 	.section-title { align-items: stretch; }
 	.section-title > h2, .section-title > h3 { flex: 1 1 100%; }
 	.section-title > button, .section-title > .btn, .section-title > .toolbar { flex: 1 1 100%; }

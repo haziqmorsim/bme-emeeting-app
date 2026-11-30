@@ -18,7 +18,7 @@
 		<div class="comment"><strong>MM_Comments</strong><small>CommentID, ActionID, AuthorEmail, CommentText, CreatedAt</small></div>
 		<div class="comment"><strong>MM_Audit</strong><small>Timestamp, Event, RecordID, Detail, ActorEmail</small></div>
 		<div class="comment"><strong>MM_ReminderLog</strong><small>ActionID, RecipientEmail, SentAt, ReminderType, Outcome</small></div>
-		<button onclick={downloadSharePointTemplates}>Download SharePoint CSV templates</button>
+		<button class="download" onclick={downloadSharePointTemplates}>Download SharePoint CSV templates</button>
 	</div>
 	<div class="panel">
 		<h3>2. Power Automate flows</h3>

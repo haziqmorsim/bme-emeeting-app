@@ -32,5 +32,5 @@
 	<input id="af-unit" bind:value={unit} placeholder="e.g. Sales" />
 	<label for="af-details">Details / decision reference</label>
 	<textarea id="af-details" bind:value={details} placeholder="Context and expected outcome"></textarea>
-	<p><button type="submit">+ Add action</button></p>
+	<p><button class="a-add" type="submit">+ Add action</button></p>
 </form>
