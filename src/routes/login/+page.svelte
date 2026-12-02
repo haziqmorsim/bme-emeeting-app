@@ -12,12 +12,10 @@
 	let busy = $state(false);
 	let message = $state('');
 
-	// first-run setup
 	let setupName = $state('');
 	let setupInitial = $state('');
 	let setupFn = $state('Management Meeting');
 
-	// password recovery
 	const resetting = $derived(page.url.searchParams.has('reset'));
 	let newPassword = $state('');
 
@@ -107,8 +105,7 @@
 	<div class="panel signin-card">
 		<h2>First-time setup</h2>
 		<p class="muted">
-			No users exist yet. Create the first <strong>System Admin</strong> for <strong>{app.authEmail}</strong>. You can add other people
-			and meeting functions after this.
+			No users exist yet. Create the first <strong>System Admin</strong> for <strong>{app.authEmail}</strong>. You can add other people and meeting functions after this.
 		</p>
 		<form onsubmit={runSetup}>
 			<label for="sn">Full name</label>
@@ -125,8 +122,7 @@
 	<div class="panel signin-card">
 		<h2>No meeting access</h2>
 		<p>
-			You are signed in as <strong>{app.authEmail}</strong>, but this email is not in the People Master. Please ask the System Admin
-			to add you with this exact email address, then sign in again.
+			You are signed in as <strong>{app.authEmail}</strong>, but this email is not in the People Master. Please ask the System Admin to add you with this exact email address, then sign in again.
 		</p>
 		<div class="toolbar">
 			<button onclick={() => app.bootstrap()}>Try again</button>
@@ -141,16 +137,16 @@
 				Meetings are <strong>Private &amp; Confidential</strong>. You will only see the meeting functions you are a member of.
 			</p>
 			<form onsubmit={signIn}>
-				<label for="em">Email</label>
+				<label for="em">E-mail</label>
 				<input id="em" type="email" autocomplete="email" bind:value={email} required />
 				<label for="pw">Password</label>
 				<input id="pw" type="password" autocomplete="current-password" bind:value={password} required />
-				<p><button disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button></p>
+				<div class="forgot-pw">
+					<button class="secondary small-btn" onclick={() => ((mode = 'forgot'), (message = ''))}>Forgot password?</button>
+				</div>
+				<p><button class="sign-in" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button></p>
 			</form>
-			<div class="toolbar">
-				<button class="secondary small-btn" onclick={() => ((mode = 'signup'), (message = ''))}>First time? Create your account</button>
-				<button class="secondary small-btn" onclick={() => ((mode = 'forgot'), (message = ''))}>Forgot password</button>
-			</div>
+			<button class="secondary small-btn" onclick={() => ((mode = 'signup'), (message = ''))}>First time? Create your account</button>
 		{:else if mode === 'signup'}
 			<h2>Create your account</h2>
 			<p class="muted">Use the email address the System Admin recorded for you in the People Master.</p>
@@ -161,7 +157,7 @@
 				<input id="pw2" type="password" autocomplete="new-password" bind:value={password} required />
 				<label for="pw3">Confirm password</label>
 				<input id="pw3" type="password" autocomplete="new-password" bind:value={password2} required />
-				<p><button disabled={busy}>Create account</button></p>
+				<p><button class="sign-up" disabled={busy}>Create account</button></p>
 			</form>
 			<button class="secondary small-btn" onclick={() => ((mode = 'signin'), (message = ''))}>Back to sign in</button>
 		{:else}
@@ -169,10 +165,22 @@
 			<form onsubmit={forgot}>
 				<label for="em3">Email</label>
 				<input id="em3" type="email" bind:value={email} required />
-				<p><button disabled={busy}>Send reset link</button></p>
+				<p><button class="send-link" disabled={busy}>Send reset link</button></p>
 			</form>
 			<button class="secondary small-btn" onclick={() => ((mode = 'signin'), (message = ''))}>Back to sign in</button>
 		{/if}
 		{#if message}<p class="notice" style="margin-top:12px">{message}</p>{/if}
 	</div>
 {/if}
+
+<style>
+	.forgot-pw {
+		display: flex;
+		justify-content: flex-end;
+		margin: 10px 0;
+	}
+
+	.sign-in, .sign-up, .send-link {
+		margin-top: 10px;
+	}
+</style>
